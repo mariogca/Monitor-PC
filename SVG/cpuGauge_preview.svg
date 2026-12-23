@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="160" viewBox="0 0 180 160">
+  <g transform="translate(90 105) rotate(135)">
+    <circle r="58" fill="none" stroke="#344B59" stroke-width="9"
+            stroke-dasharray="14 3" stroke-dashoffset="0"/>
+    <circle r="58" fill="none" stroke="#00DDF5" stroke-width="9"
+            stroke-dasharray="14 3" stroke-dashoffset="0"
+            pathLength="100" stroke-dasharray="55 45"/>
+  </g>
+  <text x="90" y="91" fill="white" font-family="Arial"
+        font-size="29" font-weight="bold" text-anchor="middle">55%</text>
+  <text x="90" y="116" fill="white" font-family="Arial"
+        font-size="12" text-anchor="middle">USO</text>
+</svg>
