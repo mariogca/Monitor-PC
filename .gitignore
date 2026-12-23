@@ -3,6 +3,7 @@ __pycache__/
 *.pyc
 olds/
 mimicos/olds/
+.venv_nuevo/
 
 # Archivos auxiliares y pruebas
 explorer_reader.py

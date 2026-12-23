@@ -85,7 +85,8 @@ class Ventana(QMainWindow):
 
         # Guardar y recuperar configuración
         self.config = QSettings("MonitorSistema", "HMI")
-        ip_guardada = self.config.value("ultima_ip", "127.0.0.1")
+        ip_guardada = self.config.value("ultima_ip", "127.0.0.1:47808")
+        #ip_guardada = self.config.value("ultima_ip", "127.0.0.1")
         self.ui_opciones.ipServidor.setText(ip_guardada)
 
         self.lector = None

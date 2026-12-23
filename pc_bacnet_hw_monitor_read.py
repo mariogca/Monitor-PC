@@ -8,10 +8,13 @@ from bacpypes3.pdu import Address
 
 class BACnetReader:
 
-    def __init__(self, ip="127.0.0.1", port=47810):
+    #def __init__(self, ip="127.0.0.1", port=47810):
+    def __init__(self, destino="127.0.0.1:47808"):
 
-        self.ip = ip
-        self.port = port
+        self.destino = destino
+
+        #self.ip = ip
+        #self.port = port
 
         self.app = None
         self.dispositivo = None
@@ -21,14 +24,18 @@ class BACnetReader:
     async def conectar_async(self):
 
         parser = SimpleArgumentParser()
-        args = parser.parse_args(["--address", "127.0.0.1:47810"])
+        args = parser.parse_args(["--address", "0.0.0.0/0:47810"])
+        #args = parser.parse_args(["--address", "127.0.0.1:47810"])
         #args = parser.parse_args()
 
         self.app = Application.from_args(args)
 
+        print(f"Consultando dispositivo BACnet en: {self.destino}")
+
         respuestas = await self.app.who_is(
+            address=Address(self.destino),
             #address=Address(f"{self.ip}:{self.port}"),
-            address=Address("192.168.1.10:47808"),
+            #address=Address("192.168.1.10:47808"),
             timeout=3
         )
 
