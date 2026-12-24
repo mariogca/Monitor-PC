@@ -10,7 +10,7 @@ class cpuGauge(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.valor = 0
-        self.color = QColor("#00DDF5")
+        self.color = QColor("#00DDF5") #color
         self.setMinimumSize(180, 160)
 
     def setValue(self, valor):
@@ -51,7 +51,7 @@ class cpuGauge(QWidget):
             activo = i < round(self.valor * cantidad / 100)
 
             pen = QPen(
-                self.color if activo else QColor("#080824"),
+                self.color if activo else QColor("#344B59"), #fondo
                 max(5, radio * 0.13)
             )
             pen.setCapStyle(Qt.PenCapStyle.FlatCap)

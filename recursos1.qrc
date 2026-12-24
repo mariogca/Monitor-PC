@@ -1,5 +1,9 @@
 <RCC>
   <qresource prefix="iconos">
+    <file>SVG/monitor_blue.svg</file>
+    <file>SVG/header_pc_monitor_sin_texto.svg</file>
+    <file>SVG/led_orange.svg</file>
+    <file>SVG/gear_option_blue.svg</file>
     <file>SVG/hdisk_orange.svg</file>
     <file>SVG/network_red.svg</file>
     <file>SVG/hdd_orange.svg</file>

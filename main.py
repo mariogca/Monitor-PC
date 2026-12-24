@@ -1,4 +1,4 @@
-
+#CLIENTE por Ing. Mario Caraballo
 import sys
 import asyncio
 import threading
@@ -9,6 +9,9 @@ from PySide6.QtCore import QThread, Signal, QTimer, QSettings
 from ui_HMI_pcMonitor import Ui_MainWindow
 from ui_OptionScreen import Ui_Opciones_wnd
 from pc_bacnet_hw_monitor_read import BACnetReader
+
+from PySide6.QtCore import QTimer #para detectar pérdida de comunicación
+from bacpypes3.apdu import AbortPDU #para recenectar al perder comunicación
 
 
 class LectorBACnet(QThread):
@@ -48,6 +51,9 @@ class LectorBACnet(QThread):
 
                 await asyncio.sleep(2)
 
+        #si pierde la conexión que intente reconectar
+        except AbortPDU as e:
+            self.estado.emit(f"Error BACnet: {e}")
         except Exception as e:
             self.estado.emit(f"Error BACnet: {e}")
 
@@ -60,11 +66,16 @@ class LectorBACnet(QThread):
 
 class Ventana(QMainWindow):
 
+
     def __init__(self):
         super().__init__()
 
         self.ui = Ui_MainWindow()
         self.ui.setupUi(self)
+
+        #para que le texto largo corra
+        self.textos_desplazamiento = {}
+        self.timers_texto = {}
 
         # Colores de los gauges
         self.ui.cpuGauge.setColor("#00BCEB")   # Celeste
@@ -90,6 +101,14 @@ class Ventana(QMainWindow):
         self.ui_opciones.ipServidor.setText(ip_guardada)
 
         self.lector = None
+        #Detectar pérdida de conexión
+        self.estado_anterior = False #para reconectar - prueba de desconexión
+        self.timer_comunicacion = QTimer(self)
+        self.timer_comunicacion.setInterval(6000)
+        self.timer_comunicacion.timeout.connect(
+            lambda: self.actualizar_estado("NO CONECTADO")
+        )
+
         # Conectar automáticamente usando la última IP guardada
         QTimer.singleShot(0, self.conectar_bacnet)
 
@@ -107,6 +126,11 @@ class Ventana(QMainWindow):
             return
 
         self.config.setValue("ultima_ip", ip)
+
+        #Detiene contador de detección de pérdida de conexión
+        self.timer_comunicacion.stop()
+        self.actualizar_estado("NO CONECTADO")
+
         if self.lector and self.lector.isRunning():
             self.lector.parar()
             self.lector.wait()
@@ -117,11 +141,106 @@ class Ventana(QMainWindow):
             self.actualizar_hmi
         )
 
-        self.lector.estado.connect(print)
-
+        #estado de conexión
+        #self.lector.estado.connect(print)
+        self.lector.datos_recibidos.connect(self.actualizar_hmi)
+        self.lector.estado.connect(self.actualizar_estado)
+        self.lector.finished.connect(self.reintentar_conexion)
         self.lector.start()
 
+    def reintentar_conexion(self):
+        print("Reintentando conexión BACnet...")
+        QTimer.singleShot(5000, self.conectar_bacnet)
+
+    def actualizar_estado(self, estado):
+
+        if estado.startswith("Conectado"):
+            #para reconectar - prueba
+            estado_actual = estado.startswith("Conectado")
+            if estado_actual != self.estado_anterior:
+                self.estado_anterior = estado_actual
+
+            #colorear y modificar texto verde
+            self.ui.estado.setText("CONECTADO")
+            self.ui.estado.setStyleSheet("""
+                background-color: #123B2D;
+                color: #00E879;
+                border: 2px solid #00E879;
+                border-radius: 10px;
+                font-weight: bold;
+            """)
+            #colorear led verde
+            self.ui.ledEstado.setStyleSheet("""
+                color: #00E879;
+            """)
+
+        else:
+            #colorear y modificar texto rojo
+            self.ui.estado.setText("NO CONECTADO")
+            self.ui.estado.setStyleSheet("""
+                background-color: #401C25;
+                color: #FF4545;
+                border: 2px solid #FF4545;
+                border-radius: 10px;
+                font-weight: bold;
+            """)
+            #colorear led rojo
+            self.ui.ledEstado.setStyleSheet("""
+                color: #FF4545;
+            """)
+
+    #para desplazar texto largo
+    def iniciar_desplazamiento(self, label, texto):
+
+        if label not in self.timers_texto:
+            self.textos_desplazamiento[label] = {
+                "texto": "",
+                "pos": 0
+            }
+
+            timer = QTimer(self)
+            timer.setInterval(250) #velocidad de rotar texto
+            timer.timeout.connect(
+                lambda l=label: self.mover_texto(l)
+            )
+
+            self.timers_texto[label] = timer
+
+        datos = self.textos_desplazamiento[label]
+
+        if datos["texto"] != texto:
+            datos["texto"] = texto + "     "
+            datos["pos"] = 0
+
+        self.timers_texto[label].start()
+
+    def mover_texto(self, label):
+
+        datos = self.textos_desplazamiento[label]
+        texto = datos["texto"]
+
+        ancho = label.width() - 8
+        fuente = label.fontMetrics()
+
+        desplazado = texto[datos["pos"]:] + texto[:datos["pos"]]
+
+        visible = ""
+
+        for caracter in desplazado:
+            if fuente.horizontalAdvance(visible + caracter) > ancho:
+                break
+            visible += caracter
+
+        label.setText(visible)
+
+        datos["pos"] = (datos["pos"] + 1) % len(texto)
+
+
     def actualizar_hmi(self, data):
+
+        #Pone en marcha contador de detección pérdida de conexión
+        self.timer_comunicacion.start()
+        self.actualizar_estado("Conectado")
 
         #datos para bacnet ---------------------------------------------------------------
         #CPU
@@ -224,6 +343,33 @@ class Ventana(QMainWindow):
         self.ui.netGraphic.setValues(
             data["NET_Download"]["valor"],
             data["NET_Upload"]["valor"]
+        )
+
+        # FECHA Y HORA BACnet
+        #self.ui.lblFecha.setText(data["DATE"]["valor"])
+        #self.ui.lblHora.setText(data["TIME"]["valor"])
+        fecha = str(data["DATE"]["valor"])
+        self.ui.date.display(fecha[:10])
+
+        hora = str(data["TIME"]["valor"])
+        self.ui.time.display(hora[:5])
+
+        #nombres del hardware
+        #Discos
+        self.ui.ssd1_Name.setText(str(data["SSD1_Name"]["valor"]))
+        self.ui.ssd2_Name.setText(str(data["SSD2_Name"]["valor"]))
+        #CPU y GPU
+        #self.ui.CPU_Name.setText(str(data["CPU_Name"]["valor"]))
+        #self.ui.GPU_Name.setText(str(data["GPU_Name"]["valor"]))
+        #nombres del hardware - rotando
+        self.iniciar_desplazamiento(
+            self.ui.CPU_Name,
+            str(data["CPU_Name"]["valor"])
+        )
+
+        self.iniciar_desplazamiento(
+            self.ui.GPU_Name,
+            str(data["GPU_Name"]["valor"])
         )
 
         #-------------------------------------------------------------------------------

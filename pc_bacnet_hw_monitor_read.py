@@ -1,4 +1,4 @@
-
+#CLIENTE y lector bacnet para HMI creado por Ing. Mario Caraballo
 import asyncio
 
 from bacpypes3.argparse import SimpleArgumentParser
@@ -60,14 +60,34 @@ class BACnetReader:
 
         for objeto in objetos:
 
+            if str(objeto[0]) == "characterstring-value":
+                nombre = await self.app.read_property(
+                    str(self.direccion), objeto, "object-name"
+                )
+                valor = await self.app.read_property(
+                    str(self.direccion), objeto, "present-value"
+                )
+
+                print("TEXTO LEIDO:", nombre, valor)
+                #nuevo lo de abajo
+                self.objetos[str(nombre)] = {
+                    "objeto": str(objeto),
+                    "referencia": objeto,
+                    "unidad": "-"
+                }
+                #nuevo lo de arriba
+                continue
+
+            if str(objeto[0]) != "analog-value":
+                continue
+
             propiedades = await self.app.read_property(
                 str(self.direccion),
                 objeto,
                 "property-list"
             )
+            #comentar lo de arriba
 
-            if not any(str(p) == "present-value" for p in propiedades):
-                continue
 
             nombre = await self.app.read_property(
                 str(self.direccion), objeto, "object-name"
@@ -100,11 +120,33 @@ class BACnetReader:
                 "present-value"
             )
 
+            #if nombre in ("CPU_Name", "GPU_Name"):
+            if datos["objeto"].startswith("characterstring-value"):
+                valor = str(valor)
+            else:
+                valor = float(valor)
+
             valores[nombre] = {
                 "objeto": datos["objeto"],
-                "valor": float(valor),
+                "valor": valor,
                 "unidad": datos["unidad"]
             }
+
+        # Fecha y hora BACnet
+        fecha = await self.app.read_property(
+            str(self.direccion),
+            self.dispositivo,
+            "local-date"
+        )
+
+        hora = await self.app.read_property(
+            str(self.direccion),
+            self.dispositivo,
+            "local-time"
+        )
+
+        valores["DATE"] = {"valor": str(fecha)}
+        valores["TIME"] = {"valor": str(hora)}
 
         return valores
 

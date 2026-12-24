@@ -13,3 +13,14 @@ ventana.ui
 temp.txt
 refrescar.txt
 *.png
+
+# Archivos generados al empaquetar Linux
+AppDir/
+build/
+dist/
+*.AppImage
+linuxdeploy*
+appimagetool*
+requirements_actuales.txt
+windows-recuperado/
+monitor_pc_bacnet.py.txt
