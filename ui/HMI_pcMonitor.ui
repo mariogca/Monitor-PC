@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>1040</width>
-    <height>792</height>
+    <height>790</height>
    </rect>
   </property>
   <property name="sizePolicy">
@@ -112,6 +112,12 @@
      </colorrole>
     </disabled>
    </palette>
+  </property>
+  <property name="font">
+   <font>
+    <family>DejaVu Sans Mono</family>
+    <pointsize>12</pointsize>
+   </font>
   </property>
   <property name="windowTitle">
    <string>MainWindow</string>
@@ -516,7 +522,7 @@ QLCDNumber{
       <string/>
      </property>
      <property name="pixmap">
-      <pixmap resource="recursos1.qrc">:/iconos/SVG/cpu_blue.svg</pixmap>
+      <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/cpu_blue.svg</pixmap>
      </property>
      <property name="scaledContents">
       <bool>true</bool>
@@ -919,7 +925,7 @@ QLCDNumber{
       </property>
       <property name="geometry">
        <rect>
-        <x>110</x>
+        <x>100</x>
         <y>30</y>
         <width>62</width>
         <height>31</height>
@@ -953,10 +959,10 @@ QLCDNumber{
        <double>0.000000000000000</double>
       </property>
      </widget>
-     <widget class="QLabel" name="cpuFrec_lbl_4">
+     <widget class="QLabel" name="cpuFrec_unit">
       <property name="geometry">
        <rect>
-        <x>180</x>
+        <x>170</x>
         <y>32</y>
         <width>51</width>
         <height>31</height>
@@ -992,7 +998,7 @@ QLCDNumber{
        <string/>
       </property>
       <property name="pixmap">
-       <pixmap resource="recursos1.qrc">:/iconos/SVG/frec_blue.svg</pixmap>
+       <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/frec_blue.svg</pixmap>
       </property>
       <property name="scaledContents">
        <bool>true</bool>
@@ -1396,7 +1402,7 @@ QLCDNumber{
       </property>
       <property name="geometry">
        <rect>
-        <x>110</x>
+        <x>100</x>
         <y>30</y>
         <width>62</width>
         <height>31</height>
@@ -1430,10 +1436,10 @@ QLCDNumber{
        <double>0.000000000000000</double>
       </property>
      </widget>
-     <widget class="QLabel" name="cpuTemp_lbl_12">
+     <widget class="QLabel" name="cpuTemp_unit">
       <property name="geometry">
        <rect>
-        <x>180</x>
+        <x>170</x>
         <y>32</y>
         <width>51</width>
         <height>31</height>
@@ -1469,7 +1475,7 @@ QLCDNumber{
        <string/>
       </property>
       <property name="pixmap">
-       <pixmap resource="recursos1.qrc">:/iconos/SVG/temp_blue.svg</pixmap>
+       <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/temp_blue.svg</pixmap>
       </property>
       <property name="scaledContents">
        <bool>true</bool>
@@ -1844,10 +1850,10 @@ QLCDNumber{
      <property name="midLineWidth">
       <number>10</number>
      </property>
-     <widget class="QLabel" name="cpuPerc_lbl_5">
+     <widget class="QLabel" name="cpuFan_lbl">
       <property name="geometry">
        <rect>
-        <x>80</x>
+        <x>70</x>
         <y>0</y>
         <width>141</width>
         <height>31</height>
@@ -1861,10 +1867,13 @@ QLCDNumber{
        </font>
       </property>
       <property name="text">
-       <string>Carga</string>
+       <string>CPU Carga</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignVCenter</set>
       </property>
      </widget>
-     <widget class="QLabel" name="temp_Icon_3">
+     <widget class="QLabel" name="cpu_Icon_2">
       <property name="geometry">
        <rect>
         <x>10</x>
@@ -1883,7 +1892,7 @@ QLCDNumber{
        <string/>
       </property>
       <property name="pixmap">
-       <pixmap resource="recursos1.qrc">:/iconos/SVG/cpu_blue.svg</pixmap>
+       <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/cpu_blue.svg</pixmap>
       </property>
       <property name="scaledContents">
        <bool>true</bool>
@@ -1898,6 +1907,23 @@ QLCDNumber{
         <height>22</height>
        </rect>
       </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>DejaVu Sans Mono</family>
+       </font>
+      </property>
       <property name="styleSheet">
        <string notr="true">QProgressBar {
     border: 2px solid #00BCEB;
@@ -1905,7 +1931,7 @@ QLCDNumber{
     background-color: #263D4A;
     color: white;
     text-align: center;
-    min-height: 18px;
+    /*min-height: 10px;*/
 }
 
 QProgressBar::chunk {
@@ -1921,7 +1947,7 @@ QProgressBar::chunk {
       </property>
      </widget>
     </widget>
-    <widget class="cpuGauge" name="cpuGauge" native="true">
+    <widget class="usoGauge" name="cpuGauge" native="true">
      <property name="geometry">
       <rect>
        <x>30</x>
@@ -2749,11 +2775,489 @@ QProgressBar::chunk {
       </widget>
      </widget>
     </widget>
+    <widget class="QFrame" name="cpuFrame_5">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>180</y>
+       <width>201</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="palette">
+      <palette>
+       <active>
+        <colorrole role="Button">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Light">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>255</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Midlight">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>255</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Dark">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>170</red>
+           <green>85</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Mid">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>255</red>
+           <green>0</green>
+           <blue>127</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="BrightText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>255</red>
+           <green>0</green>
+           <blue>127</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Base">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Window">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="HighlightedText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="AlternateBase">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>170</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ToolTipBase">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>85</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+       </active>
+       <inactive>
+        <colorrole role="Button">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Light">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>255</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Midlight">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>255</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Dark">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>170</red>
+           <green>85</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Mid">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>255</red>
+           <green>0</green>
+           <blue>127</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="BrightText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>255</red>
+           <green>0</green>
+           <blue>127</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Base">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Window">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="HighlightedText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="AlternateBase">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>170</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ToolTipBase">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>85</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+       </inactive>
+       <disabled>
+        <colorrole role="WindowText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>170</red>
+           <green>85</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Button">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Light">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>255</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Midlight">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>255</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Dark">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>170</red>
+           <green>85</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Mid">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>255</red>
+           <green>0</green>
+           <blue>127</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Text">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>170</red>
+           <green>85</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="BrightText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>255</red>
+           <green>0</green>
+           <blue>127</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ButtonText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>170</red>
+           <green>85</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Base">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Window">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="HighlightedText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="AlternateBase">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>170</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ToolTipBase">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>85</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+       </disabled>
+      </palette>
+     </property>
+     <property name="acceptDrops">
+      <bool>false</bool>
+     </property>
+     <property name="autoFillBackground">
+      <bool>false</bool>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QFrame#cpuFrame_2{
+
+    border: 2px solid #00BCEB;
+    border-radius: 12px;
+}</string>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::NoFrame</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Sunken</enum>
+     </property>
+     <property name="lineWidth">
+      <number>10</number>
+     </property>
+     <property name="midLineWidth">
+      <number>10</number>
+     </property>
+     <widget class="QLabel" name="cpuFan_icon_3">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>10</y>
+        <width>31</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="pixmap">
+       <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/fan_blue.svg</pixmap>
+      </property>
+      <property name="scaledContents">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QLabel" name="cpuFanRpm_3">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>12</y>
+        <width>51</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>DejaVu Sans Mono</family>
+        <pointsize>16</pointsize>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>RPM</string>
+      </property>
+     </widget>
+     <widget class="QLCDNumber" name="cpuFan">
+      <property name="enabled">
+       <bool>true</bool>
+      </property>
+      <property name="geometry">
+       <rect>
+        <x>95</x>
+        <y>10</y>
+        <width>62</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>62</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="lineWidth">
+       <number>1</number>
+      </property>
+      <property name="smallDecimalPoint">
+       <bool>false</bool>
+      </property>
+      <property name="digitCount">
+       <number>5</number>
+      </property>
+      <property name="segmentStyle">
+       <enum>QLCDNumber::SegmentStyle::Flat</enum>
+      </property>
+      <property name="value" stdset="0">
+       <double>0.000000000000000</double>
+      </property>
+     </widget>
+     <widget class="QLabel" name="cpuFan_lbl_3">
+      <property name="geometry">
+       <rect>
+        <x>35</x>
+        <y>10</y>
+        <width>51</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>DejaVu Sans Mono</family>
+        <pointsize>16</pointsize>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Fan</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+    </widget>
     <zorder>cpuFrame_2</zorder>
     <zorder>cpuFrame_3</zorder>
     <zorder>cpuFrame_7</zorder>
     <zorder>cpuGauge</zorder>
     <zorder>cpu_Icon</zorder>
+    <zorder>cpuFrame_5</zorder>
    </widget>
    <widget class="QFrame" name="gpuFrame">
     <property name="geometry">
@@ -3154,7 +3658,7 @@ QLCDNumber{
       <string/>
      </property>
      <property name="pixmap">
-      <pixmap resource="recursos1.qrc">:/iconos/SVG/gpu_card_violet.svg</pixmap>
+      <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/gpu_card_violet.svg</pixmap>
      </property>
      <property name="scaledContents">
       <bool>true</bool>
@@ -3557,7 +4061,7 @@ QLCDNumber{
       </property>
       <property name="geometry">
        <rect>
-        <x>110</x>
+        <x>100</x>
         <y>30</y>
         <width>62</width>
         <height>31</height>
@@ -3591,10 +4095,10 @@ QLCDNumber{
        <double>0.000000000000000</double>
       </property>
      </widget>
-     <widget class="QLabel" name="gpuFrec_lbl_14">
+     <widget class="QLabel" name="gpuFrec_unit">
       <property name="geometry">
        <rect>
-        <x>180</x>
+        <x>170</x>
         <y>32</y>
         <width>51</width>
         <height>31</height>
@@ -3630,7 +4134,7 @@ QLCDNumber{
        <string/>
       </property>
       <property name="pixmap">
-       <pixmap resource="recursos1.qrc">:/iconos/SVG/frec_violet.svg</pixmap>
+       <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/frec_violet.svg</pixmap>
       </property>
       <property name="scaledContents">
        <bool>true</bool>
@@ -4034,7 +4538,7 @@ QLCDNumber{
       </property>
       <property name="geometry">
        <rect>
-        <x>110</x>
+        <x>100</x>
         <y>30</y>
         <width>62</width>
         <height>31</height>
@@ -4068,10 +4572,10 @@ QLCDNumber{
        <double>0.000000000000000</double>
       </property>
      </widget>
-     <widget class="QLabel" name="gpuTemp_lbl_14">
+     <widget class="QLabel" name="gpuTemp_unit">
       <property name="geometry">
        <rect>
-        <x>180</x>
+        <x>170</x>
         <y>32</y>
         <width>51</width>
         <height>31</height>
@@ -4107,7 +4611,7 @@ QLCDNumber{
        <string/>
       </property>
       <property name="pixmap">
-       <pixmap resource="recursos1.qrc">:/iconos/SVG/temp_violet.svg</pixmap>
+       <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/temp_violet.svg</pixmap>
       </property>
       <property name="scaledContents">
        <bool>true</bool>
@@ -4521,7 +5025,7 @@ QLCDNumber{
        <string/>
       </property>
       <property name="pixmap">
-       <pixmap resource="recursos1.qrc">:/iconos/SVG/ram_violet.svg</pixmap>
+       <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/ram_violet.svg</pixmap>
       </property>
       <property name="scaledContents">
        <bool>true</bool>
@@ -4536,6 +5040,24 @@ QLCDNumber{
         <height>22</height>
        </rect>
       </property>
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>0</height>
+       </size>
+      </property>
+      <property name="font">
+       <font>
+        <family>DejaVu Sans Mono</family>
+        <kerning>true</kerning>
+       </font>
+      </property>
       <property name="styleSheet">
        <string notr="true">QProgressBar {
     border: 2px solid #A96AD9;
@@ -4543,7 +5065,7 @@ QLCDNumber{
     background-color: #263D4A;
     color: white;
     text-align: center;
-    min-height: 18px;
+    /*min-height: 10px;*/
 }
 
 QProgressBar::chunk {
@@ -4559,7 +5081,7 @@ QProgressBar::chunk {
       </property>
      </widget>
     </widget>
-    <widget class="cpuGauge" name="gpuGauge" native="true">
+    <widget class="usoGauge" name="gpuGauge" native="true">
      <property name="geometry">
       <rect>
        <x>30</x>
@@ -5387,11 +5909,489 @@ QProgressBar::chunk {
       </widget>
      </widget>
     </widget>
+    <widget class="QFrame" name="cpuFrame_6">
+     <property name="geometry">
+      <rect>
+       <x>30</x>
+       <y>180</y>
+       <width>201</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="palette">
+      <palette>
+       <active>
+        <colorrole role="Button">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Light">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>255</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Midlight">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>255</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Dark">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>170</red>
+           <green>85</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Mid">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>255</red>
+           <green>0</green>
+           <blue>127</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="BrightText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>255</red>
+           <green>0</green>
+           <blue>127</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Base">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Window">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="HighlightedText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="AlternateBase">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>170</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ToolTipBase">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>85</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+       </active>
+       <inactive>
+        <colorrole role="Button">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Light">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>255</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Midlight">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>255</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Dark">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>170</red>
+           <green>85</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Mid">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>255</red>
+           <green>0</green>
+           <blue>127</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="BrightText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>255</red>
+           <green>0</green>
+           <blue>127</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Base">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Window">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="HighlightedText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="AlternateBase">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>170</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ToolTipBase">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>85</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+       </inactive>
+       <disabled>
+        <colorrole role="WindowText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>170</red>
+           <green>85</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Button">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Light">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>255</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Midlight">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>255</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Dark">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>170</red>
+           <green>85</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Mid">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>255</red>
+           <green>0</green>
+           <blue>127</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Text">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>170</red>
+           <green>85</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="BrightText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>255</red>
+           <green>0</green>
+           <blue>127</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ButtonText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>170</red>
+           <green>85</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Base">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="Window">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>7</red>
+           <green>84</green>
+           <blue>119</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="HighlightedText">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>0</green>
+           <blue>0</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="AlternateBase">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>0</red>
+           <green>170</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+        <colorrole role="ToolTipBase">
+         <brush brushstyle="SolidPattern">
+          <color alpha="255">
+           <red>85</red>
+           <green>85</green>
+           <blue>255</blue>
+          </color>
+         </brush>
+        </colorrole>
+       </disabled>
+      </palette>
+     </property>
+     <property name="acceptDrops">
+      <bool>false</bool>
+     </property>
+     <property name="autoFillBackground">
+      <bool>false</bool>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QFrame#cpuFrame_2{
+
+    border: 2px solid #00BCEB;
+    border-radius: 12px;
+}</string>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::Shape::NoFrame</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Sunken</enum>
+     </property>
+     <property name="lineWidth">
+      <number>10</number>
+     </property>
+     <property name="midLineWidth">
+      <number>10</number>
+     </property>
+     <widget class="QLabel" name="gpuFan_icon">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>10</y>
+        <width>31</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>16777215</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="pixmap">
+       <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/fan_violet.svg</pixmap>
+      </property>
+      <property name="scaledContents">
+       <bool>true</bool>
+      </property>
+     </widget>
+     <widget class="QLabel" name="gpuFanRpm">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>12</y>
+        <width>51</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>DejaVu Sans Mono</family>
+        <pointsize>16</pointsize>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>RPM</string>
+      </property>
+     </widget>
+     <widget class="QLCDNumber" name="gpuFan">
+      <property name="enabled">
+       <bool>true</bool>
+      </property>
+      <property name="geometry">
+       <rect>
+        <x>95</x>
+        <y>10</y>
+        <width>62</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="maximumSize">
+       <size>
+        <width>62</width>
+        <height>16777215</height>
+       </size>
+      </property>
+      <property name="layoutDirection">
+       <enum>Qt::LayoutDirection::LeftToRight</enum>
+      </property>
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="lineWidth">
+       <number>1</number>
+      </property>
+      <property name="smallDecimalPoint">
+       <bool>false</bool>
+      </property>
+      <property name="digitCount">
+       <number>5</number>
+      </property>
+      <property name="segmentStyle">
+       <enum>QLCDNumber::SegmentStyle::Flat</enum>
+      </property>
+      <property name="value" stdset="0">
+       <double>0.000000000000000</double>
+      </property>
+     </widget>
+     <widget class="QLabel" name="gpuFan_lbl">
+      <property name="geometry">
+       <rect>
+        <x>35</x>
+        <y>10</y>
+        <width>51</width>
+        <height>31</height>
+       </rect>
+      </property>
+      <property name="font">
+       <font>
+        <family>DejaVu Sans Mono</family>
+        <pointsize>16</pointsize>
+        <bold>false</bold>
+       </font>
+      </property>
+      <property name="text">
+       <string>Fan</string>
+      </property>
+      <property name="alignment">
+       <set>Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+      </property>
+     </widget>
+    </widget>
     <zorder>gpuFrame_11</zorder>
     <zorder>gpuFrame_12</zorder>
     <zorder>gpuFrame_13</zorder>
     <zorder>gpuGauge</zorder>
     <zorder>gpu_Icon</zorder>
+    <zorder>cpuFrame_6</zorder>
    </widget>
    <widget class="QFrame" name="ramFrame">
     <property name="geometry">
@@ -6014,7 +7014,7 @@ QLCDNumber{
       <string/>
      </property>
      <property name="pixmap">
-      <pixmap resource="recursos1.qrc">:/iconos/SVG/ram_green.svg</pixmap>
+      <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/ram_green.svg</pixmap>
      </property>
      <property name="scaledContents">
       <bool>true</bool>
@@ -6448,7 +7448,7 @@ QLCDNumber{
        <double>0.000000000000000</double>
       </property>
      </widget>
-     <widget class="QLabel" name="memTemp_lbl_14">
+     <widget class="QLabel" name="ramTemp2_unit">
       <property name="geometry">
        <rect>
         <x>180</x>
@@ -6487,13 +7487,13 @@ QLCDNumber{
        <string/>
       </property>
       <property name="pixmap">
-       <pixmap resource="recursos1.qrc">:/iconos/SVG/temp_green.svg</pixmap>
+       <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/temp_green.svg</pixmap>
       </property>
       <property name="scaledContents">
        <bool>true</bool>
       </property>
      </widget>
-     <widget class="QLabel" name="memTemp_lbl_15">
+     <widget class="QLabel" name="ramTemp4_unit">
       <property name="geometry">
        <rect>
         <x>180</x>
@@ -6593,7 +7593,7 @@ QLCDNumber{
        <double>0.000000000000000</double>
       </property>
      </widget>
-     <widget class="QLabel" name="memTemp_lbl_16">
+     <widget class="QLabel" name="ramTemp3_unit">
       <property name="geometry">
        <rect>
         <x>70</x>
@@ -6653,7 +7653,7 @@ QLCDNumber{
        <double>0.000000000000000</double>
       </property>
      </widget>
-     <widget class="QLabel" name="memTemp_lbl_17">
+     <widget class="QLabel" name="ramTemp1_unit">
       <property name="geometry">
        <rect>
         <x>70</x>
@@ -6673,7 +7673,7 @@ QLCDNumber{
        <string>ºC</string>
       </property>
      </widget>
-     <widget class="QLabel" name="memTemp_lbl_6">
+     <widget class="QLabel" name="ramBank1_name">
       <property name="geometry">
        <rect>
         <x>20</x>
@@ -6690,10 +7690,10 @@ QLCDNumber{
        </font>
       </property>
       <property name="text">
-       <string>Módulo 1</string>
+       <string>Modulo 1</string>
       </property>
      </widget>
-     <widget class="QLabel" name="memTemp_lbl_7">
+     <widget class="QLabel" name="ramBank2_name">
       <property name="geometry">
        <rect>
         <x>130</x>
@@ -6713,7 +7713,7 @@ QLCDNumber{
        <string>Módulo 2</string>
       </property>
      </widget>
-     <widget class="QLabel" name="memTemp_lbl_8">
+     <widget class="QLabel" name="ramBank4_name">
       <property name="geometry">
        <rect>
         <x>130</x>
@@ -6733,7 +7733,7 @@ QLCDNumber{
        <string>Módulo 4</string>
       </property>
      </widget>
-     <widget class="QLabel" name="memTemp_lbl_9">
+     <widget class="QLabel" name="ramBank3_name">
       <property name="geometry">
        <rect>
         <x>20</x>
@@ -6754,7 +7754,7 @@ QLCDNumber{
       </property>
      </widget>
     </widget>
-    <widget class="cpuGauge" name="ramGauge" native="true">
+    <widget class="usoGauge" name="ramGauge" native="true">
      <property name="geometry">
       <rect>
        <x>30</x>
@@ -6832,7 +7832,7 @@ QLCDNumber{
       <string>/</string>
      </property>
     </widget>
-    <widget class="QLabel" name="ramUsed_lbl_5">
+    <widget class="QLabel" name="ramUsed_unit">
      <property name="geometry">
       <rect>
        <x>95</x>
@@ -6852,7 +7852,7 @@ QLCDNumber{
       <string>GB</string>
      </property>
     </widget>
-    <widget class="QLabel" name="ramTotal_lbl_6">
+    <widget class="QLabel" name="ramTotal_unit">
      <property name="geometry">
       <rect>
        <x>205</x>
@@ -6876,8 +7876,8 @@ QLCDNumber{
     <zorder>ramGauge</zorder>
     <zorder>ramUsed</zorder>
     <zorder>memUsed_lbl_10</zorder>
-    <zorder>ramUsed_lbl_5</zorder>
-    <zorder>ramTotal_lbl_6</zorder>
+    <zorder>ramUsed_unit</zorder>
+    <zorder>ramTotal_unit</zorder>
     <zorder>ramTitle</zorder>
     <zorder>ram_Icon</zorder>
    </widget>
@@ -7542,7 +8542,7 @@ QLCDNumber{
       <string/>
      </property>
      <property name="pixmap">
-      <pixmap resource="recursos1.qrc">:/iconos/SVG/hdisk_orange.svg</pixmap>
+      <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/hdisk_orange.svg</pixmap>
      </property>
      <property name="scaledContents">
       <bool>true</bool>
@@ -7976,7 +8976,7 @@ QLCDNumber{
        <double>0.000000000000000</double>
       </property>
      </widget>
-     <widget class="QLabel" name="diskTotal_lbl_1">
+     <widget class="QLabel" name="diskTotal1_unit">
       <property name="geometry">
        <rect>
         <x>200</x>
@@ -8036,7 +9036,7 @@ QLCDNumber{
        <double>0.000000000000000</double>
       </property>
      </widget>
-     <widget class="QLabel" name="diskTotal_lbl_3">
+     <widget class="QLabel" name="diskUsed1_unit">
       <property name="geometry">
        <rect>
         <x>85</x>
@@ -8091,13 +9091,13 @@ QLCDNumber{
       </property>
      </widget>
     </widget>
-    <widget class="cpuGauge" name="ssdGauge_1" native="true">
+    <widget class="usoGauge" name="ssdGauge_1" native="true">
      <property name="geometry">
       <rect>
        <x>50</x>
        <y>0</y>
-       <width>151</width>
-       <height>141</height>
+       <width>171</width>
+       <height>161</height>
       </rect>
      </property>
      <property name="styleSheet">
@@ -8109,13 +9109,13 @@ QLCDNumber{
 </string>
      </property>
     </widget>
-    <widget class="cpuGauge" name="ssdGauge_2" native="true">
+    <widget class="usoGauge" name="ssdGauge_2" native="true">
      <property name="geometry">
       <rect>
-       <x>280</x>
+       <x>285</x>
        <y>0</y>
-       <width>151</width>
-       <height>141</height>
+       <width>171</width>
+       <height>161</height>
       </rect>
      </property>
      <property name="styleSheet">
@@ -8555,7 +9555,7 @@ QLCDNumber{
        <double>0.000000000000000</double>
       </property>
      </widget>
-     <widget class="QLabel" name="diskTotal_lbl_2">
+     <widget class="QLabel" name="diskTotal2_unit">
       <property name="geometry">
        <rect>
         <x>190</x>
@@ -8595,7 +9595,7 @@ QLCDNumber{
        <string>/</string>
       </property>
      </widget>
-     <widget class="QLabel" name="diskTotal_lbl_4">
+     <widget class="QLabel" name="diskUsed2_unit">
       <property name="geometry">
        <rect>
         <x>85</x>
@@ -9300,7 +10300,7 @@ QLCDNumber{
       <string/>
      </property>
      <property name="pixmap">
-      <pixmap resource="recursos1.qrc">:/iconos/SVG/network_red.svg</pixmap>
+      <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/network_red.svg</pixmap>
      </property>
      <property name="scaledContents">
       <bool>true</bool>
@@ -9734,7 +10734,7 @@ QLCDNumber{
        <double>0.000000000000000</double>
       </property>
      </widget>
-     <widget class="QLabel" name="netPing_lbl_6">
+     <widget class="QLabel" name="netPing_unit">
       <property name="geometry">
        <rect>
         <x>125</x>
@@ -9774,7 +10774,7 @@ QLCDNumber{
        <string/>
       </property>
       <property name="pixmap">
-       <pixmap resource="recursos1.qrc">:/iconos/SVG/ping3_red.svg</pixmap>
+       <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/ping3_red.svg</pixmap>
       </property>
       <property name="scaledContents">
        <bool>true</bool>
@@ -10209,7 +11209,7 @@ QLCDNumber{
        <double>0.000000000000000</double>
       </property>
      </widget>
-     <widget class="QLabel" name="net_lbl_7">
+     <widget class="QLabel" name="netDownload_unit">
       <property name="geometry">
        <rect>
         <x>105</x>
@@ -10249,7 +11249,7 @@ QLCDNumber{
        <string/>
       </property>
       <property name="pixmap">
-       <pixmap resource="recursos1.qrc">:/iconos/SVG/download2_blue.svg</pixmap>
+       <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/download2_blue.svg</pixmap>
       </property>
       <property name="scaledContents">
        <bool>true</bool>
@@ -10703,13 +11703,13 @@ QLCDNumber{
        <string/>
       </property>
       <property name="pixmap">
-       <pixmap resource="recursos1.qrc">:/iconos/SVG/upload2_orange.svg</pixmap>
+       <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/upload2_orange.svg</pixmap>
       </property>
       <property name="scaledContents">
        <bool>true</bool>
       </property>
      </widget>
-     <widget class="QLabel" name="net_lbl_9">
+     <widget class="QLabel" name="netUpload_unit">
       <property name="geometry">
        <rect>
         <x>105</x>
@@ -10953,7 +11953,7 @@ QLCDNumber{
       <enum>Qt::TextFormat::RichText</enum>
      </property>
     </widget>
-    <widget class="GraficaRed" name="netGraphic" native="true">
+    <widget class="GraficaUso" name="netGraphic" native="true">
      <property name="geometry">
       <rect>
        <x>499</x>
@@ -10992,7 +11992,7 @@ QLCDNumber{
      <string/>
     </property>
     <property name="pixmap">
-     <pixmap resource="recursos1.qrc">:/iconos/SVG/header_pc_monitor_sin_texto.svg</pixmap>
+     <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/header_pc_monitor_sin_texto.svg</pixmap>
     </property>
     <property name="scaledContents">
      <bool>true</bool>
@@ -11049,7 +12049,7 @@ QLCDNumber{
       </font>
      </property>
      <property name="text">
-      <string>BACNET</string>
+      <string>STATUS</string>
      </property>
     </widget>
     <widget class="QLabel" name="estado">
@@ -11404,7 +12404,7 @@ QPushButton:pressed {
       <string/>
      </property>
      <property name="icon">
-      <iconset resource="recursos1.qrc">
+      <iconset resource="../recursos/recursos1.qrc">
        <normaloff>:/iconos/SVG/gear_option_blue.svg</normaloff>:/iconos/SVG/gear_option_blue.svg</iconset>
      </property>
      <property name="iconSize">
@@ -11481,7 +12481,7 @@ QPushButton:pressed {
      <string/>
     </property>
     <property name="pixmap">
-     <pixmap resource="recursos1.qrc">:/iconos/SVG/monitor_blue.svg</pixmap>
+     <pixmap resource="../recursos/recursos1.qrc">:/iconos/SVG/monitor_blue.svg</pixmap>
     </property>
     <property name="scaledContents">
      <bool>true</bool>
@@ -11922,20 +12922,20 @@ QLCDNumber{
  </widget>
  <customwidgets>
   <customwidget>
-   <class>cpuGauge</class>
+   <class>usoGauge</class>
    <extends>QWidget</extends>
    <header location="global">mimicos/gauge</header>
    <container>1</container>
   </customwidget>
   <customwidget>
-   <class>GraficaRed</class>
+   <class>GraficaUso</class>
    <extends>QWidget</extends>
    <header location="global">mimicos/grafica</header>
    <container>1</container>
   </customwidget>
  </customwidgets>
  <resources>
-  <include location="recursos1.qrc"/>
+  <include location="../recursos/recursos1.qrc"/>
  </resources>
  <connections/>
 </ui>

@@ -1,26 +1,35 @@
+# Entornos virtuales
 .venv/
-__pycache__/
-*.pyc
-olds/
-mimicos/olds/
 .venv_nuevo/
 
-# Archivos auxiliares y pruebas
+# Respaldos
+olds/
+**/olds/
+
+# Caché de Python
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# Desarrollo y pruebas
+desarrollo/
 explorer_reader.py
-pc_modbus_hw_monitor_read.py
 untitled.ui
 ventana.ui
-temp.txt
-refrescar.txt
 *.png
 
-# Archivos generados al empaquetar Linux
+# Empaquetado
 AppDir/
 build/
 dist/
 *.AppImage
 linuxdeploy*
 appimagetool*
-requirements_actuales.txt
 windows-recuperado/
-monitor_pc_bacnet.py.txt
+
+# Archivos auxiliares
+requirements_actuales.txt
+
+# Archivos temporales de prueba
+hardware/1234
+txt/temp.txt

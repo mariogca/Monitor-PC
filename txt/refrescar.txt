@@ -1,0 +1,79 @@
+
+regenerar
+cd ~/Proyectos/HMI
+source .venv_nuevo/bin/activate
+.venv_nuevo/bin/pyside6-uic ui/OptionScreen.ui -o ui/ui_OptionScreen.py
+.venv_nuevo/bin/pyside6-rcc recursos/recursos1.qrc -o recursos/recursos1_rc.py
+.venv_nuevo/bin/pyside6-uic ui/AuxScreen.ui -o ui/ui_AuxScreen.py
+.venv_nuevo/bin/pyside6-uic ui/HMI_pcMonitor.ui -o ui/ui_HMI_pcMonitor.py
+python main.py
+
+
+source .venv/bin/activate
+pyside6-uic ventana.ui -o ui_ventana.py
+python3 main.py
+
+
+cd ~/Proyectos/HMI
+source .venv_nuevo/bin/activate
+
+cd ~/Proyectos/bacnet
+source venv/bin/activate
+
+pyside6-designer
+pyside6-uic HMI_pcMonitor.ui -o ui_HMI_pcMonitor.py
+~/Proyectos/HMI/.venv/bin/pyside6-uic OptionScreen.ui -o ui_OptionScreen.py
+
+Para actualizar el HMI principal desde Qt Designer, ejecutá:
+~/Proyectos/HMI/.venv/bin/pyside6-uic HMI_pcMonitor.ui -o ui_HMI_pcMonitor.py
+
+
+Para actualizar la ventana de opciones:
+~/Proyectos/HMI/.venv/bin/pyside6-uic OptionScreen.ui -o ui_OptionScreen.py
+
+
+Después ejecutá:
+python3 main.py
+
+regenerar
+cd ~/Proyectos/HMI
+source .venv_nuevo/bin/activate
+~/Proyectos/HMI/.venv/bin/pyside6-uic OptionScreen.ui -o ui_OptionScreen.py
+~/Proyectos/HMI/.venv/bin/pyside6-rcc recursos1.qrc -o recursos1_rc.py
+~/Proyectos/HMI/.venv/bin/pyside6-uic HMI_pcMonitor.ui -o ui_HMI_pcMonitor.py
+python main.py
+
+~/Proyectos/HMI/.venv/bin/pyside6-designer
+
+
+ModuleNotFoundError: No module named 'bacpypes3'
+(.venv) mariogca@Ryzen3600:~/Proyectos/HMI$ deactivate
+source ~/Proyectos/bacnet/venv/bin/activate
+python3 main.py
+
+
+
+BACNET
+cd ~/Proyectos/bacnet
+source venv/bin/activate
+python3 monitor_pc_bacnet.py
+
+
+HMI
+cd ~/Proyectos/HMI
+deactivate
+source ~/Proyectos/bacnet/venv/bin/activate
+python3 main.py
+
+designer
+cd ~/Proyectos/HMI
+source .venv_nuevo/bin/activate
+pyside6-designer
+./.venv_nuevo/bin/pyside6-designer
+
+cp main.py "olds/main.py.bak_$(date +%Y%m%d_%H%M%S)"
+sudo journalctl -u monitor-pc-bacnet.service -n 60 --no-pager
+
+
+sudo systemctl stop monitor-pc-bacnet.service
+sudo systemctl start monitor-pc-bacnet.service

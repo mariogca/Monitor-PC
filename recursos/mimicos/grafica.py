@@ -5,7 +5,7 @@ from PySide6.QtGui import QPainter, QPen, QColor, QFont
 from collections import deque
 
 
-class GraficaRed(QWidget):
+class GraficaUso(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -114,4 +114,4 @@ class GraficaRed(QWidget):
         )
 
         painter.end()
-netGraphic = GraficaRed
+netGraphic = GraficaUso

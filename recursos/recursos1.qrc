@@ -1,0 +1,39 @@
+<RCC>
+  <qresource prefix="iconos">
+    <file>SVG/heart_orange.svg</file>
+    <file>SVG/temp_orange.svg</file>
+    <file>SVG/intel_gpu_blue.svg</file>
+    <file>SVG/storage_orange.svg</file>
+    <file>SVG/download_orange.svg</file>
+    <file>SVG/upload_orange.svg</file>
+    <file>SVG/amd_radeon.webp</file>
+    <file>SVG/nvidia_white.svg</file>
+    <file>SVG/amd_white.svg</file>
+    <file>SVG/gpu_card_violet.svg</file>
+    <file>SVG/intel_blue.svg</file>
+    <file>SVG/header_pc_monitor_sin_texto.svg</file>
+    <file>SVG/ryzen_white.svg</file>
+    <file>SVG/temp_violet.svg</file>
+    <file>SVG/upload2_orange.svg</file>
+    <file>SVG/fan_violet.svg</file>
+    <file>SVG/frec_blue.svg</file>
+    <file>SVG/frec_violet.svg</file>
+    <file>SVG/gauge.svg</file>
+    <file>SVG/gaugepreview.svg</file>
+    <file>SVG/gear_option_blue.svg</file>
+    <file>SVG/cpu_blue.svg</file>
+    <file>SVG/cpu_violet.svg</file>
+    <file>SVG/download2_blue.svg</file>
+    <file>SVG/fan_blue.svg</file>
+    <file>SVG/monitor_blue.svg</file>
+    <file>SVG/led_orange.svg</file>
+    <file>SVG/hdisk_orange.svg</file>
+    <file>SVG/network_red.svg</file>
+    <file>SVG/ram_violet.svg</file>
+    <file>SVG/ram_green.svg</file>
+    <file>SVG/ping3_red.svg</file>
+    <file>SVG/ping_red.svg</file>
+    <file>SVG/temp_blue.svg</file>
+    <file>SVG/temp_green.svg</file>
+  </qresource>
+</RCC>

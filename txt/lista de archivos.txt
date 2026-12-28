@@ -1,0 +1,30 @@
+------UI---------------
+HMI_pcMonitor.ui
+OptionScreen.ui
+
+------python de ui-----
+ui_OptionScreen.py
+ui_HMI_pcMonitor.py
+
+------python-----------
+recursos1_rc.py
+main.py
+hardware_monitor.py
+gpu_intel.py
+pc_bacnet_hw_monitor_read.py
+
+------recursos qrc-----
+recursos1.qrc
+
+
+------texto------------
+requirements.txt
+refrescar.txt
+unidades
+
+------Carpetas---------
+SVG
+mimicos
+
+
+creado por ing. mgca utilizando chatgpt_ia

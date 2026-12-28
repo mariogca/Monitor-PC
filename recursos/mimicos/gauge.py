@@ -5,13 +5,13 @@ from PySide6.QtGui import QPainter, QPen, QColor, QFont
 import math
 
 
-class cpuGauge(QWidget):
+class usoGauge(QWidget):
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.valor = 0
         self.color = QColor("#00DDF5") #color
-        self.setMinimumSize(180, 160)
+        self.setMinimumSize(45, 40)
 
     def setValue(self, valor):
         self.valor = max(0, min(100, int(valor)))
